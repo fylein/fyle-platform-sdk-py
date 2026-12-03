@@ -50,6 +50,28 @@ for response in expenses_generator:
 
 ```
 
+## Platform file transfers
+
+`create_file` continues to accept just the file payload.
+URL generation defaults to S3 URLs, which can use `upload_file_to_aws`.
+To request platform upload and download URLs, pass `file_streaming_supported=True`
+to `fyle.v1.admin.files.bulk_generate_file_urls`:
+
+```python
+result = fyle.v1.admin.files.bulk_generate_file_urls(
+    payload={'data': [{'id': 'FILE_ID'}]},
+    file_streaming_supported=True
+)
+file_urls = result['data'][0]
+
+# file_data is a Base64-encoded string or bytes.
+fyle.v1.admin.files.upload_file_to_platform(
+    content_type='image/jpeg', data=file_data, url=file_urls['upload_url']
+)
+response = fyle.v1.admin.files.download_file_from_platform(file_urls['download_url'])
+file_content = response.content
+```
+
 ## Integration Tests
 
 1. Install [pytest](https://pypi.org/project/pytest/) package using pip as follows:

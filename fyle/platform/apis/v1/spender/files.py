@@ -21,10 +21,11 @@ class Files(ListResources, ListAllResources, PostResources, GetResources):
     def __init__(self, version, role):
         super().__init__(version, role, Files.FILES)
 
-    def create_file(self, payload):
+    def create_file(self, payload, file_streaming_supported: bool = False):
         return self.api.make_post_request(
             api_url=Files.FILES,
-            payload=payload
+            payload=payload,
+            file_streaming_supported=file_streaming_supported
         )
 
     def put_file_to_url(self, content_type, data, url):
@@ -48,8 +49,9 @@ class Files(ListResources, ListAllResources, PostResources, GetResources):
         requests.put(url=url, data=base64.b64decode(data), headers=headers)
         return True
 
-    def generate_file_urls(self, payload):
+    def generate_file_urls(self, payload, file_streaming_supported: bool = False):
         return self.api.make_post_request(
             api_url=Files.GENERATE_FILE_URLS,
-            payload=payload
+            payload=payload,
+            file_streaming_supported=file_streaming_supported
         )
