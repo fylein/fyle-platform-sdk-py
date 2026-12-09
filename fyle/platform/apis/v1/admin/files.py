@@ -22,7 +22,7 @@ class Files(ListResources, ListAllResources, PostResources, GetResources):
         super().__init__(version, role, Files.FILES)
         super().__init__(version, role, Files.BULK_GENERATE_FILES_URLS)
 
-    def create_file(self, payload, file_streaming_supported: bool = False):
+    def create_file(self, payload, file_streaming_supported: bool = True):
         return self.api.make_post_request(
             api_url=Files.FILES,
             payload=payload,
@@ -83,7 +83,7 @@ class Files(ListResources, ListAllResources, PostResources, GetResources):
         )
         return response
 
-    def bulk_generate_file_urls(self, payload, file_streaming_supported: bool = False):
+    def bulk_generate_file_urls(self, payload, file_streaming_supported: bool = True):
         return self.api.make_post_request(
             api_url=Files.BULK_GENERATE_FILES_URLS,
             payload=payload,
